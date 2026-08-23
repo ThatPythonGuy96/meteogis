@@ -34,7 +34,7 @@
 ## Installation
 
 ```bash
-pip install meteogis .
+pip install meteogis
 ```
 
 ## Quick Start
@@ -86,26 +86,3 @@ This project is licensed under the MIT License.
 ## Author
 
 David Akinduyile — thatpythonguy96@gmail.com
-
-MeteoGIS
-│
-├── Geospatial infrastructure
-│      │
-│      ├── GeoPandas
-│      ├── Rasterio
-│      ├── Shapely
-│      ├── PyProj
-│      └── Xarray
-│
-└── Meteorological intelligence
-       │
-       ├── SPI
-       ├── SPEI
-       ├── drought indices
-       ├── climatology
-       ├── anomalies
-       ├── rainfall analysis
-       ├── temperature indices
-       ├── interpolation
-       ├── spatial climate analysis
-       └── extreme-event analysis

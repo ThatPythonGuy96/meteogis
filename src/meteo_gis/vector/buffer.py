@@ -13,6 +13,7 @@ def buffer(input_file, buffer_distance=0.1):
 
         buffered = gdf.buffer(buffer_distance)
         buffered_gdf = gpd.GeoDataFrame(geometry=buffered, crs=gdf.crs)
+        return buffered_gdf
     else:
         raise ValueError(f"Unsupported file type: {ext}")
     return buffered_gdf

@@ -1,0 +1,10 @@
+numpy>=2.5.1
+rasterio>=1.5.0
+geopandas>=1.1.4
+pyogrio>=0.8
+packaging>=26.0
+pandas>=2.2.0
+pyproj>=3.7.0
+shapely>=2.1.0
+rasterio>=1.5.0
+scipy>=1.18.0

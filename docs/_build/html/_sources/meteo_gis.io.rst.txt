@@ -1,0 +1,45 @@
+meteo\_gis.io package
+=====================
+
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 4
+
+   meteo_gis.io.drivers
+
+Submodules
+----------
+
+meteo\_gis.io.raster module
+---------------------------
+
+.. automodule:: meteo_gis.io.raster
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.registry module
+-----------------------------
+
+.. automodule:: meteo_gis.io.registry
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.vector module
+---------------------------
+
+.. automodule:: meteo_gis.io.vector
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: meteo_gis.io
+   :members:
+   :show-inheritance:
+   :undoc-members:

@@ -1,0 +1,69 @@
+meteo\_gis.io.drivers package
+=============================
+
+Submodules
+----------
+
+meteo\_gis.io.drivers.csv module
+--------------------------------
+
+.. automodule:: meteo_gis.io.drivers.csv
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.drivers.driver module
+-----------------------------------
+
+.. automodule:: meteo_gis.io.drivers.driver
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.drivers.geojson module
+------------------------------------
+
+.. automodule:: meteo_gis.io.drivers.geojson
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.drivers.gpkg module
+---------------------------------
+
+.. automodule:: meteo_gis.io.drivers.gpkg
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.drivers.gtiff module
+----------------------------------
+
+.. automodule:: meteo_gis.io.drivers.gtiff
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.drivers.ogr\_driver module
+----------------------------------------
+
+.. automodule:: meteo_gis.io.drivers.ogr_driver
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.io.drivers.shapefile module
+--------------------------------------
+
+.. automodule:: meteo_gis.io.drivers.shapefile
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: meteo_gis.io.drivers
+   :members:
+   :show-inheritance:
+   :undoc-members:

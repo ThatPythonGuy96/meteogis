@@ -1,0 +1,53 @@
+meteo\_gis.analysis package
+===========================
+
+Submodules
+----------
+
+meteo\_gis.analysis.idw module
+------------------------------
+
+.. automodule:: meteo_gis.analysis.idw
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.analysis.kriging module
+----------------------------------
+
+.. automodule:: meteo_gis.analysis.kriging
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.analysis.spei module
+-------------------------------
+
+.. automodule:: meteo_gis.analysis.spei
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.analysis.spi module
+------------------------------
+
+.. automodule:: meteo_gis.analysis.spi
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.analysis.zonal module
+--------------------------------
+
+.. automodule:: meteo_gis.analysis.zonal
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: meteo_gis.analysis
+   :members:
+   :show-inheritance:
+   :undoc-members:

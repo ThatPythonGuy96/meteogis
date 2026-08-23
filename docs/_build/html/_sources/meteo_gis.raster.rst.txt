@@ -1,0 +1,61 @@
+meteo\_gis.raster package
+=========================
+
+Submodules
+----------
+
+meteo\_gis.raster.calculator module
+-----------------------------------
+
+.. automodule:: meteo_gis.raster.calculator
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.raster.clip module
+-----------------------------
+
+.. automodule:: meteo_gis.raster.clip
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.raster.contours module
+---------------------------------
+
+.. automodule:: meteo_gis.raster.contours
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.raster.hillshade module
+----------------------------------
+
+.. automodule:: meteo_gis.raster.hillshade
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.raster.polygonize module
+-----------------------------------
+
+.. automodule:: meteo_gis.raster.polygonize
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+meteo\_gis.raster.raster\_to\_point module
+------------------------------------------
+
+.. automodule:: meteo_gis.raster.raster_to_point
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: meteo_gis.raster
+   :members:
+   :show-inheritance:
+   :undoc-members:

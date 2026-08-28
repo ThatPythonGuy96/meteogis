@@ -17,7 +17,7 @@ To work on meteogis itself (e.g. to build these docs or run the test
 suite), clone the repo and install it in editable mode:
 
 ```bash
-git clone https://github.com/Thatpythonguy96/my_package
-cd my_package
+git clone https://github.com/Thatpythonguy96/meteogis
+cd meteogis
 pip install -e .
 ```

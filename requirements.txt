@@ -13,9 +13,11 @@ geopandas==1.1.4
 idna==3.19
 imagesize==2.0.0
 Jinja2==3.1.6
+markdown-it-py==4.2.0
 MarkupSafe==3.0.3
-# Editable install with no version control (meteogis==0.1.0)
--e c:\users\david\desktop\projects\meteogis\meteo_gis
+mdit-py-plugins==0.6.1
+mdurl==0.1.2
+myst-parser==5.1.0
 netCDF4==1.7.4
 numpy==2.5.1
 packaging==26.2
@@ -26,6 +28,7 @@ pyogrio==0.13.0
 pyparsing==3.3.2
 pyproj==3.7.2
 python-dateutil==2.9.0.post0
+PyYAML==6.0.3
 rasterio==1.5.0
 requests==2.34.2
 roman-numerals==4.1.0
@@ -34,9 +37,11 @@ shapely==2.1.2
 six==1.17.0
 snowballstemmer==3.1.1
 Sphinx==9.1.0
+sphinx_rtd_theme==3.1.0
 sphinxcontrib-applehelp==2.0.0
 sphinxcontrib-devhelp==2.0.0
 sphinxcontrib-htmlhelp==2.1.0
+sphinxcontrib-jquery==4.1
 sphinxcontrib-jsmath==1.0.1
 sphinxcontrib-qthelp==2.0.0
 sphinxcontrib-serializinghtml==2.0.0

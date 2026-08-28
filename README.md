@@ -7,11 +7,6 @@
 - Climate index analysis
   - Standardized Precipitation Index (`SPI`)
   - Standardized Precipitation-Evapotranspiration Index (`SPEI`)
-- Geospatial conversion utilities
-  - NetCDF to CSV
-  - CSV to GeoJSON
-  - Shapefile to GeoJSON
-  - WKT and KML conversion support
 - Raster utilities
   - Clipping
   - Contour generation
@@ -42,23 +37,40 @@ pip install meteogis
 Import tools directly from the package or from the submodules:
 
 ```python
+import numpy as np
 from meteo_gis.analysis.spi import spi
 from meteo_gis.analysis.spei import spei
-from meteo_gis.convert.geojson import to_geojson
-from meteo_gis.convert.csv import to_csv
-from meteo_gis.convert.shp import to_geojson as shp_to_geojson
+from meteo_gis.read_file import read_file
+from meteo_gis.to_file import to_file
 
 # Example: compute SPI from a pandas Series or xarray-like object
+rainfall = read_file("Rainfall_1990-2024")
 spi_values = spi(ds, thresh=3)
 
 # Example: compute SPEI from precipitation and PET series
 spei_values = spei(preci, pet, window=6)
 
-# Example: convert CSV points to GeoJSON
-geojson_path = to_geojson(csv_file, longitude_column="lon", latitude_column="lat")
+# Write a raster
+array = np.ones((100, 100), dtype="float32")
+to_file(
+    array, "rainfall.tif",
+    xsize=100, ysize=100,
+    crs="EPSG:4326",
+    geotransform=(3.0, 0.01, 0, 9.0, 0, -0.01),
+)
+
+# Write a vector layer
+stations = [
+    (Point(3.9, 7.4), {"name": "Ibadan", "rainfall_mm": 120}),
+    (Point(7.5, 9.1), {"name": "Abuja", "rainfall_mm": 95}),
+]
+to_file(stations, "stations.geojson", crs="EPSG:4326")
 
 # Example: convert a shapefile to GeoJSON
-geojson_from_shp = shp_to_geojson(shp_file_path)
+geojson_from_shp = read_file('ne_10m_geography_regions_polys.shp')
+
+dataset = read_file("rainfall.tif")
+print(dataset.array.shape, dataset.crs)
 ```
 
 ## Project Structure

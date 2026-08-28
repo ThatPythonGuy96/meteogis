@@ -13,10 +13,10 @@ import tempfile
 import os
 from pathlib import Path
 
-from meteo_gis.analysis.spi import spi
-from meteo_gis.analysis.spei import spei
-from meteo_gis.read_file import read_file
-from meteo_gis.to_file import to_file
+from meteogis.analysis.spi import spi
+from meteogis.analysis.spei import spei
+from meteogis.read_file import read_file
+from meteogis.to_file import to_file
 
 
 class TestSPI(unittest.TestCase):

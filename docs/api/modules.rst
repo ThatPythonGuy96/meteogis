@@ -1,7 +1,7 @@
-API Reference
-=============
+meteogis
+========
 
 .. toctree::
    :maxdepth: 4
 
-   meteo_gis
+   meteogis

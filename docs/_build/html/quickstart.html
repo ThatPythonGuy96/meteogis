@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="meteo_gis" href="api/modules.html" />
+    <link rel="next" title="meteogis" href="api/modules.html" />
     <link rel="prev" title="Installation" href="install.html" /> 
 </head>
 
@@ -50,7 +50,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#climate-index-analysis">Climate index analysis</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="api/modules.html">meteo_gis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -85,8 +85,8 @@
 auto-dispatches on file extension — the same call works for GeoTIFF,
 GeoJSON, GeoPackage, Shapefile, and CSV.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">meteo_gis.read_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_file</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">meteo_gis.to_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.read_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.to_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_file</span>
 
 <span class="c1"># Write a raster</span>
 <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span>
@@ -103,8 +103,8 @@ GeoJSON, GeoPackage, Shapefile, and CSV.</p>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">meteo_gis.to_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_file</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">meteo_gis.read_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.to_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.read_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_file</span>
 
 <span class="c1"># Write a vector layer</span>
 <span class="n">stations</span> <span class="o">=</span> <span class="p">[</span>
@@ -121,7 +121,7 @@ GeoJSON, GeoPackage, Shapefile, and CSV.</p>
 <section id="climate-index-analysis">
 <h2>Climate index analysis<a class="headerlink" href="#climate-index-analysis" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">meteo_gis.analysis.spi</span><span class="w"> </span><span class="kn">import</span> <span class="n">spi</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.analysis.spi</span><span class="w"> </span><span class="kn">import</span> <span class="n">spi</span>
 
 <span class="n">rainfall</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">12</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">70</span><span class="p">])</span>
 <span class="n">spi_values</span> <span class="o">=</span> <span class="n">spi</span><span class="p">(</span><span class="n">rainfall</span><span class="p">,</span> <span class="n">thresh</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
@@ -137,7 +137,7 @@ raster, vector, and analysis functions.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="install.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api/modules.html" class="btn btn-neutral float-right" title="meteo_gis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="api/modules.html" class="btn btn-neutral float-right" title="meteogis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

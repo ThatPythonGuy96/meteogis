@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API Reference &mdash; MeteoGIS 1.0.1 documentation</title>
+  <title>meteogis &mdash; MeteoGIS 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -19,7 +19,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="MeteoGIS modules" href="meteo_gis.html" />
+    <link rel="next" title="meteogis package" href="meteogis.html" />
     <link rel="prev" title="Quickstart" href="../quickstart.html" /> 
 </head>
 
@@ -47,7 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html">MeteoGIS modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html">meteogis package</a></li>
 </ul>
 </li>
 </ul>
@@ -66,7 +66,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">API Reference</li>
+      <li class="breadcrumb-item active">meteogis</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/api/modules.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -76,52 +76,58 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="api-reference">
-<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+  <section id="meteogis">
+<h1>meteogis<a class="headerlink" href="#meteogis" title="Link to this heading"></a></h1>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="meteo_gis.html">MeteoGIS modules</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html#meteo_gis.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html#meteo_gis.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html#meteo_gis.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html#meteo_gis.read_file"><code class="docutils literal notranslate"><span class="pre">read_file()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html#meteo_gis.to_file"><code class="docutils literal notranslate"><span class="pre">to_file()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html#subpackages">Subpackages</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="meteo_gis.analysis.html">Analysis</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.analysis.html#meteo_gis.analysis.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.analysis.html#meteo_gis.analysis.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.analysis.html#meteo_gis.analysis.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.analysis.html#submodules">Submodules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meteogis.html">meteogis package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html#meteogis.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html#meteogis.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html#meteogis.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html#meteogis.read_file"><code class="docutils literal notranslate"><span class="pre">read_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html#meteogis.to_file"><code class="docutils literal notranslate"><span class="pre">to_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.analysis.html">meteogis.analysis package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.analysis.html#meteogis.analysis.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.analysis.html#meteogis.analysis.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.analysis.html#meteogis.analysis.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.analysis.html#submodules">Submodules</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="meteo_gis.io.html">Input/Output</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.io.html#meteo_gis.io.read_raster"><code class="docutils literal notranslate"><span class="pre">read_raster()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.io.html#meteo_gis.io.read_raster_array"><code class="docutils literal notranslate"><span class="pre">read_raster_array()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.io.html#meteo_gis.io.write_raster"><code class="docutils literal notranslate"><span class="pre">write_raster()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.io.html#meteo_gis.io.read_vector"><code class="docutils literal notranslate"><span class="pre">read_vector()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.io.html#meteo_gis.io.write_vector"><code class="docutils literal notranslate"><span class="pre">write_vector()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.io.html#subpackages">Subpackages</a></li>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.io.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.io.html">meteogis.io package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.io.html#meteogis.io.read_raster"><code class="docutils literal notranslate"><span class="pre">read_raster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.io.html#meteogis.io.read_raster_array"><code class="docutils literal notranslate"><span class="pre">read_raster_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.io.html#meteogis.io.write_raster"><code class="docutils literal notranslate"><span class="pre">write_raster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.io.html#meteogis.io.read_vector"><code class="docutils literal notranslate"><span class="pre">read_vector()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.io.html#meteogis.io.write_vector"><code class="docutils literal notranslate"><span class="pre">write_vector()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.io.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.io.html#submodules">Submodules</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="meteo_gis.raster.html">meteo_gis.raster package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.raster.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.raster.html">meteogis.raster package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.raster.html#submodules">Submodules</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="meteo_gis.utils.html">meteo_gis.utils package</a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteo_gis.vector.html">Vector</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.vector.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.utils.html">meteogis.utils package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.vector.html">meteogis.vector package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.vector.html#submodules">Submodules</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="meteo_gis.html#submodules">Submodules</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="meteo_gis.read_file.html">Read file</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.read_file.html#meteo_gis.read_file.read_file"><code class="docutils literal notranslate"><span class="pre">read_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.climate.html">meteogis.climate module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.climate.html#meteogis.climate.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.climate.html#meteogis.climate.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.climate.html#meteogis.climate.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="meteo_gis.to_file.html">meteo_gis.to_file module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="meteo_gis.to_file.html#meteo_gis.to_file.to_file"><code class="docutils literal notranslate"><span class="pre">to_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.read_file.html">meteogis.read_file module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.read_file.html#meteogis.read_file.read_file"><code class="docutils literal notranslate"><span class="pre">read_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="meteogis.to_file.html">meteogis.to_file module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="meteogis.to_file.html#meteogis.to_file.to_file"><code class="docutils literal notranslate"><span class="pre">to_file()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -137,7 +143,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../quickstart.html" class="btn btn-neutral float-left" title="Quickstart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="meteo_gis.html" class="btn btn-neutral float-right" title="MeteoGIS modules" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="meteogis.html" class="btn btn-neutral float-right" title="meteogis package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -8,8 +8,8 @@ GeoJSON, GeoPackage, Shapefile, and CSV.
 
 ```python
 import numpy as np
-from meteo_gis.read_file import read_file
-from meteo_gis.to_file import to_file
+from meteogis.read_file import read_file
+from meteogis.to_file import to_file
 
 # Write a raster
 array = np.ones((100, 100), dtype="float32")
@@ -27,8 +27,8 @@ print(dataset.array.shape, dataset.crs)
 
 ```python
 from shapely.geometry import Point
-from meteo_gis.to_file import to_file
-from meteo_gis.read_file import read_file
+from meteogis.to_file import to_file
+from meteogis.read_file import read_file
 
 # Write a vector layer
 stations = [
@@ -45,7 +45,7 @@ features = read_file("stations.geojson")
 
 ```python
 import pandas as pd
-from meteo_gis.analysis.spi import spi
+from meteogis.analysis.spi import spi
 
 rainfall = pd.Series([12, 45, 0, 88, 34, 5, 60, 22, 15, 40, 5, 70])
 spi_values = spi(rainfall, thresh=3)

@@ -1,5 +1,5 @@
-meteogis.analysis.idw module
-============================
+IDW
+===
 
 .. automodule:: meteogis.analysis.idw
    :members:

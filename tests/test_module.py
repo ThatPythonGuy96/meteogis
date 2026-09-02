@@ -1,5 +1,5 @@
 """
-Unit tests for the meteo_gis package.
+Unit tests for the meteogis package.
 
 Tests cover:
 - Climate index analysis (SPI, SPEI)
@@ -15,6 +15,7 @@ from pathlib import Path
 
 from meteogis.analysis.spi import spi
 from meteogis.analysis.spei import spei
+from meteogis.io.registry import get_driver
 from meteogis.read_file import read_file
 from meteogis.to_file import to_file
 
@@ -40,7 +41,7 @@ class TestSPI(unittest.TestCase):
     def test_spi_output_type(self):
         """Test that SPI returns a pandas Series."""
         result = spi(self.precipitation, thresh=3)
-            self.assertIsInstance(result, np.ndarray)
+        self.assertIsInstance(result, np.ndarray)
 
     def test_spi_with_different_thresholds(self):
         """Test SPI calculation with different rolling window thresholds."""
@@ -116,10 +117,6 @@ class TestSPEI(unittest.TestCase):
         result = spei(self.precipitation, self.pet, window=6)
         self.assertIsInstance(result, pd.Series)
 
-        # spi() returns a numpy array, not a Series
-            # The following line is incorrect and should be removed
-            # self.assertIsInstance(result, np.ndarray)  
-        """Test SPEI calculation with different rolling window sizes."""
         for window in [3, 6, 12]:
             with self.subTest(window=window):
                 result = spei(self.precipitation, self.pet, window=window)
@@ -215,6 +212,31 @@ class TestFileIO(unittest.TestCase):
         loaded = pd.read_csv(csv_path)
         self.assertEqual(len(loaded), 3)
 
+    def test_netcdf_driver_registration_and_roundtrip(self):
+        """NetCDF files should be registered and readable/writable via the driver API."""
+        path = os.path.join(self.temp_dir, 'test_output.nc')
+        array = np.arange(25, dtype='float32').reshape(5, 5)
+
+        driver = get_driver(path)
+        self.assertEqual(driver.__class__.__name__, 'NetCDFDriver')
+
+        driver.write(
+            array,
+            path,
+            xsize=5,
+            ysize=5,
+            crs='EPSG:4326',
+            geotransform=(0, 1, 0, 5, 0, -1),
+            nodata=-9999,
+        )
+
+        self.assertTrue(os.path.exists(path))
+
+        dataset = driver.read(path)
+        self.assertEqual(dataset.array.shape, array.shape)
+        self.assertEqual(dataset.band_count, 1)
+        self.assertTrue(np.allclose(dataset.array, array))
+
 
 class TestDataIntegration(unittest.TestCase):
     """Integration tests combining multiple functions."""
@@ -232,9 +254,9 @@ class TestDataIntegration(unittest.TestCase):
         """Test that repeated SPI calculations give consistent results."""
         result1 = spi(self.precipitation, thresh=6)
         result2 = spi(self.precipitation, thresh=6)
-        
+
         # Results should be identical
-            np.testing.assert_array_almost_equal(result1, result2)
+        np.testing.assert_array_almost_equal(result1, result2)
 
     def test_spi_on_subset_data(self):
         """Test SPI calculation on a subset of data."""

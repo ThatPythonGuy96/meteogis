@@ -13,10 +13,10 @@ from .to_file import to_file
 
 __version__ = "0.1.0"
 
-__all__ = [
-    "spi",
-    "spei",
-    "idw",
-    "read_file",
-    "to_file",
-]
+# __all__ = [
+#     "spi",
+#     "spei",
+#     "idw",
+#     "read_file",
+#     "to_file",
+# ]

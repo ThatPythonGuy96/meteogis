@@ -38,10 +38,10 @@ Import tools directly from the package or from the submodules:
 
 ```python
 import numpy as np
-from meteo_gis.analysis.spi import spi
-from meteo_gis.analysis.spei import spei
-from meteo_gis.read_file import read_file
-from meteo_gis.to_file import to_file
+from meteogis.analysis.spi import spi
+from meteogis.analysis.spei import spei
+from meteogis.read_file import read_file
+from meteogis.to_file import to_file
 
 # Example: compute SPI from a pandas Series or xarray-like object
 rainfall = read_file("Rainfall_1990-2024")
@@ -75,12 +75,12 @@ print(dataset.array.shape, dataset.crs)
 
 ## Project Structure
 
-- `src/meteo_gis/analysis/` — climate and hydrological index functions
-- `src/meteo_gis/convert/` — format conversion utilities
-- `src/meteo_gis/raster/` — raster processing helpers
-- `src/meteo_gis/vector/` — vector geometry operations
-- `src/meteo_gis/io/` — read/write helpers for geospatial data
-- `src/meteo_gis/utils/` — shared utility functions
+- `src/meteogis/analysis/` — climate and hydrological index functions
+- `src/meteogis/convert/` — format conversion utilities
+- `src/meteogis/raster/` — raster processing helpers
+- `src/meteogis/vector/` — vector geometry operations
+- `src/meteogis/io/` — read/write helpers for geospatial data
+- `src/meteogis/utils/` — shared utility functions
 
 ## Contributing
 

@@ -1,6 +1,6 @@
 # Installation
 
-meteogis requires Python 3.9+.
+Meteogis requires Python 3.9+.
 
 ```bash
 pip install meteogis
@@ -13,11 +13,11 @@ Windows, Linux, or macOS.
 
 ## Development install
 
-To work on meteogis itself (e.g. to build these docs or run the test
+To work on Meteogis itself (e.g. to build these docs or run the test
 suite), clone the repo and install it in editable mode:
 
 ```bash
-git clone https://github.com/Thatpythonguy96/meteogis
+git clone https://github.com/Thatpythonguy96/meteogis.git
 cd meteogis
 pip install -e .
 ```

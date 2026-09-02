@@ -19,7 +19,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="meteogis.analysis.idw module" href="meteogis.analysis.idw.html" />
+    <link rel="next" title="IDW" href="meteogis.analysis.idw.html" />
     <link rel="prev" title="meteogis package" href="meteogis.html" /> 
 </head>
 
@@ -44,15 +44,10 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="meteogis.html">meteogis package</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.read_file"><code class="docutils literal notranslate"><span class="pre">read_file()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.to_file"><code class="docutils literal notranslate"><span class="pre">to_file()</span></code></a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="meteogis.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l4 current"><a class="current reference internal" href="#">meteogis.analysis package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="meteogis.io.html">meteogis.io package</a></li>
@@ -101,11 +96,21 @@
 <dt class="sig sig-object py" id="meteogis.analysis.spi">
 <span class="sig-prename descclassname"><span class="pre">meteogis.analysis.</span></span><span class="sig-name descname"><span class="pre">spi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresh</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meteogis/analysis/spi.html#spi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.analysis.spi" title="Link to this definition"></a></dt>
 <dd><p>Calculate the Standardized Precipitation Index (SPI).</p>
-<dl>
-<dt>Parameters:</dt><dd><p>ds: pandas Series, precipitation data.</p>
-<p>thresh: int, rolling window size in months.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">param ds<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas Series, precipitation data.</p>
 </dd>
-<dt>Returns:</dt><dd><p>spi: pandas Series, SPI values.</p>
+<dt class="field-even">param thresh<span class="colon">:</span></dt>
+<dd class="field-even"><p>int, rolling window size in months.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">param spi<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas Series, SPI values.</p>
+</dd>
+</dl>
 </dd>
 </dl>
 </dd></dl>
@@ -114,12 +119,24 @@
 <dt class="sig sig-object py" id="meteogis.analysis.spei">
 <span class="sig-prename descclassname"><span class="pre">meteogis.analysis.</span></span><span class="sig-name descname"><span class="pre">spei</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preci</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meteogis/analysis/spei.html#spei"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.analysis.spei" title="Link to this definition"></a></dt>
 <dd><p>Calculate the Standardized Precipitation-Evapotranspiration Index (SPEI).</p>
-<dl>
-<dt>Parameters:</dt><dd><p>precipitation: pandas Series, precipitation data.</p>
-<p>pet: pandas Series, potential evapotranspiration data.</p>
-<p>window: int, rolling window size in months.</p>
+<dl class="simple">
+<dt>Parameters:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">param precipitation<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas Series, precipitation data.</p>
 </dd>
-<dt>Returns:</dt><dd><p>spei: pandas Series, SPEI values.</p>
+<dt class="field-even">param pet<span class="colon">:</span></dt>
+<dd class="field-even"><p>pandas Series, potential evapotranspiration data.</p>
+</dd>
+<dt class="field-odd">param window<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int, rolling window size in months.</p>
+</dd>
+</dl>
+</dd>
+<dt>Returns:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">param spei<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas Series, SPEI values.</p>
+</dd>
+</dl>
 </dd>
 </dl>
 </dd></dl>
@@ -147,21 +164,23 @@
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.idw.html">meteogis.analysis.idw module</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.idw.html">IDW</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="meteogis.analysis.idw.html#meteogis.analysis.idw.inverse_distance_weighting"><code class="docutils literal notranslate"><span class="pre">inverse_distance_weighting()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="meteogis.analysis.idw.html#meteogis.analysis.idw.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.kriging.html">meteogis.analysis.kriging module</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.kriging.html">Kriging</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="meteogis.analysis.kriging.html#meteogis.analysis.kriging.kriging_interpolation"><code class="docutils literal notranslate"><span class="pre">kriging_interpolation()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.spei.html">meteogis.analysis.spei module</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.spei.html">SPEI</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="meteogis.analysis.spei.html#meteogis.analysis.spei.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.analysis.spei.html#spei-analysis-usage-example">SPEI analysis usage example</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.spi.html">meteogis.analysis.spi module</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.spi.html">SPI</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="meteogis.analysis.spi.html#meteogis.analysis.spi.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="meteogis.analysis.spi.html#spi-analysis-usage-example">SPI analysis usage example</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="meteogis.analysis.zonal.html">meteogis.analysis.zonal module</a><ul>
@@ -178,7 +197,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="meteogis.html" class="btn btn-neutral float-left" title="meteogis package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="meteogis.analysis.idw.html" class="btn btn-neutral float-right" title="meteogis.analysis.idw module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="meteogis.analysis.idw.html" class="btn btn-neutral float-right" title="IDW" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -6,7 +6,7 @@
 import os
 import sys
 
-# Points autodoc at your source so it can import meteo_gis and pull
+# Points autodoc at your source so it can import meteogis and pull
 # docstrings straight from it. Matches the "src/" layout in pyproject.toml.
 sys.path.insert(0, os.path.abspath('../src'))
 

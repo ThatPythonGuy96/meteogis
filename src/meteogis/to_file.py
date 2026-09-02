@@ -25,6 +25,7 @@ def to_file(dataset, file_path, **kwargs):
     """
     try:
         driver = get_driver(file_path)
-        return driver.write(dataset, file_path, **kwargs)
     except ValueError:
         return write_raster(dataset, file_path, **kwargs)
+
+    return driver.write(dataset, file_path, **kwargs)

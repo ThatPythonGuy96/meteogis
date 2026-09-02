@@ -41,7 +41,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API Reference</a></li>
 </ul>
@@ -76,20 +76,20 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span> <span class="k">as</span> <span class="n">st</span>
 
 <div class="viewcode-block" id="spei">
-<a class="viewcode-back" href="../../../api/meteogis.climate.html#meteogis.spei">[docs]</a>
+<a class="viewcode-back" href="../../../api/meteogis.analysis.spei.html#meteogis.analysis.spei">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">spei</span><span class="p">(</span><span class="n">preci</span><span class="p">,</span> <span class="n">pet</span><span class="p">,</span> <span class="n">window</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the Standardized Precipitation-Evapotranspiration Index (SPEI).</span>
 
 <span class="sd">    Parameters:</span>
-<span class="sd">        precipitation: pandas Series, precipitation data.</span>
+<span class="sd">        :param precipitation: pandas Series, precipitation data.</span>
 <span class="sd">        </span>
-<span class="sd">        pet: pandas Series, potential evapotranspiration data.</span>
+<span class="sd">        :param pet: pandas Series, potential evapotranspiration data.</span>
 <span class="sd">        </span>
-<span class="sd">        window: int, rolling window size in months.</span>
+<span class="sd">        :param window: int, rolling window size in months.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        spei: pandas Series, SPEI values.</span>
+<span class="sd">        :param spei: pandas Series, SPEI values.</span>
 <span class="sd">    """</span>
     <span class="c1"># Calculate the water balance (D = P - PET)</span>
     <span class="n">deficit</span> <span class="o">=</span> <span class="n">preci</span> <span class="o">-</span> <span class="n">pet</span>

@@ -41,7 +41,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../api/modules.html">API Reference</a></li>
 </ul>
@@ -75,18 +75,18 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span> <span class="k">as</span> <span class="n">st</span>
 
 <div class="viewcode-block" id="spi">
-<a class="viewcode-back" href="../../../api/meteogis.climate.html#meteogis.spi">[docs]</a>
+<a class="viewcode-back" href="../../../api/meteogis.analysis.spi.html#meteogis.analysis.spi">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">spi</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">thresh</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the Standardized Precipitation Index (SPI).</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters:</span>
-<span class="sd">        ds: pandas Series, precipitation data.</span>
+<span class="sd">        :param ds: pandas Series, precipitation data.</span>
 <span class="sd">        </span>
-<span class="sd">        thresh: int, rolling window size in months.</span>
+<span class="sd">        :param thresh: int, rolling window size in months.</span>
 <span class="sd">    </span>
 <span class="sd">    Returns:</span>
-<span class="sd">        spi: pandas Series, SPI values.</span>
+<span class="sd">        :param spi: pandas Series, SPI values.</span>
 <span class="sd">    """</span>
     
     <span class="c1">#Rolling Mean</span>

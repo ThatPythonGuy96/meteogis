@@ -7,14 +7,14 @@ def spei(preci, pet, window):
     Calculate the Standardized Precipitation-Evapotranspiration Index (SPEI).
 
     Parameters:
-        precipitation: pandas Series, precipitation data.
+        :param precipitation: pandas Series, precipitation data.
         
-        pet: pandas Series, potential evapotranspiration data.
+        :param pet: pandas Series, potential evapotranspiration data.
         
-        window: int, rolling window size in months.
+        :param window: int, rolling window size in months.
 
     Returns:
-        spei: pandas Series, SPEI values.
+        :param spei: pandas Series, SPEI values.
     """
     # Calculate the water balance (D = P - PET)
     deficit = preci - pet

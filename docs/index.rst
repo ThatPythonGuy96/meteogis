@@ -6,7 +6,7 @@
 MeteoGIS documentation
 ======================
 
-**meteogis** is a lightweight Python toolkit for geospatial processing and
+**Meteogis** is a lightweight Python toolkit for geospatial processing and
 climate index analysis. It provides utilities for raster/vector conversion,
 geospatial file I/O, and hydrometeorological indices like SPI and SPEI —
 built on `rasterio`_ and `geopandas <https://geopandas.org/>`_, with no system GDAL install required.
@@ -33,6 +33,6 @@ Features
    :maxdepth: 2
    :caption: Contents:
 
-   install
+   installation
    quickstart
    API Reference <api/modules>

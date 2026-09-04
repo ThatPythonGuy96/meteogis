@@ -1,4 +1,4 @@
-meteogis package
+Meteogis
 ================
 
 .. automodule:: meteogis

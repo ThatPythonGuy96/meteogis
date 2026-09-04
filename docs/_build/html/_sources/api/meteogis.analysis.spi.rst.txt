@@ -1,6 +1,10 @@
 SPI
 ===
 
+**SPI** is a widely used drought index that quantifies the precipitation deficit for 
+multiple timescales. It is based on the probability of precipitation for a given 
+location and time period, allowing for the assessment of drought severity and duration.
+
 .. automodule:: meteogis.analysis.spi
    :members:
    :show-inheritance:
@@ -20,15 +24,15 @@ SPI analysis usage example
    from meteogis.read_file import read_file
    from meteogis.analysis.spi import spi
 
-   ds = read_file(Rainfall_1993-2023.csv)
+   ds = read_file("Rainfall_1993_2023.nc", variable="rainfall")
 
-   times = [3, 6, 9, 12]
+   times = [1, 3, 6, 9, 12]
    for i in times:
-      x = spi(ds['precipitation'], i)
+      x = spi(ds, i, 'time')
       ds['spi_'+str(i)] = x
 
    # Plot SPI values
-   fig, axes = plt.subplots(nrows=4, figsize=(15, 10))
+   fig, axes = plt.subplots(nrows=5, figsize=(15, 12), sharex=True)
    plt.subplots_adjust(hspace=0.15)
 
    for i, ax in enumerate(axes):
@@ -48,3 +52,4 @@ SPI analysis usage example
       ax.legend(loc="upper right")
       ax.set_yticks(range(-3,4), range(-3,4))
       ax.set_ylabel("SPI", fontsize=12)
+      

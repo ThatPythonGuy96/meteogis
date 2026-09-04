@@ -4,7 +4,7 @@ Quickstart
 
 ``meteogis`` exposes a single ``read_file()`` / ``to_file()`` pair that
 auto-dispatches on file extension — the same call works for GeoTIFF,
-GeoJSON, GeoPackage, Shapefile, and CSV.
+GeoJSON, GeoPackage, Shapefile, CSV and NetCDF.
 
 Creating and Reading a Raster Dataset
 -------------------------------------
@@ -31,7 +31,7 @@ Creating and Reading a Raster Dataset
 
 
 Creating and Reading a Vector Dataset
-------------------------------------
+-------------------------------------
 .. code-block:: python
     :linenos:
     :dedent: 0
@@ -57,11 +57,11 @@ Drought analysis(SPI)
     :linenos:
     :dedent: 0
 
-    import pandas as pd
+    from meteogis.read_file import read_file
     from meteogis.analysis.spi import spi
 
-    rainfall = pd.Series([12, 45, 0, 88, 34, 5, 60, 22, 15, 40, 5, 70])
-    spi_values = spi(rainfall, thresh=3)
+    ds = read_file("rainfall.nc", variable="rainfall")
+    spi_values = spi(ds, thresh=3)
 
 
 Drought analysis(SPEI)
@@ -70,10 +70,10 @@ Drought analysis(SPEI)
     :linenos:
     :dedent: 0
 
-    import pandas as pd
+    from meteogis.read_file import read_file
     from meteogis.analysis.spei import spei
 
-    rainfall = pd.Series([12, 45, 0, 88, 34, 5, 60, 22, 15, 40, 5, 70])
+    rainfall = read_file("rainfall.nc", variable="rainfall")
     spi_values = spei(rainfall, thresh=3)
 
 See the {doc}`API reference <api/modules>` for the full list of

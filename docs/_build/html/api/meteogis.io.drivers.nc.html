@@ -1,0 +1,185 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>meteogis.io.drivers.nc module &mdash; MeteoGIS 1.0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=292eb321"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            MeteoGIS
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">MeteoGIS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">meteogis.io.drivers.nc module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/meteogis.io.drivers.nc.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-meteogis.io.drivers.nc">
+<span id="meteogis-io-drivers-nc-module"></span><h1>meteogis.io.drivers.nc module<a class="headerlink" href="#module-meteogis.io.drivers.nc" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="meteogis.io.drivers.nc.NetCDFDriver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">meteogis.io.drivers.nc.</span></span><span class="sig-name descname"><span class="pre">NetCDFDriver</span></span><a class="reference internal" href="../_modules/meteogis/io/drivers/nc.html#NetCDFDriver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.io.drivers.nc.NetCDFDriver" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="meteogis.io.drivers.driver.html#meteogis.io.drivers.driver.Driver" title="meteogis.io.drivers.driver.Driver"><code class="xref py py-class docutils literal notranslate"><span class="pre">Driver</span></code></a></p>
+<p>Raster driver for NetCDF/HDF-style datasets, backed by xarray.</p>
+<p>Unlike GTiffDriver (which deals in flat 2D/3D arrays via
+RasterDataset), NetCDF’s real value is its labeled dimensions
+(time, lat, lon) and multiple named variables — so read() returns
+native xarray objects instead of flattening those away. This is
+what analysis functions like spi()/spei() expect: a DataArray with
+a real “time” dimension, not a plain numpy array.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="meteogis.io.drivers.nc.NetCDFDriver.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NetCDF'</span></span><a class="headerlink" href="#meteogis.io.drivers.nc.NetCDFDriver.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="meteogis.io.drivers.nc.NetCDFDriver.extensions">
+<span class="sig-name descname"><span class="pre">extensions</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['.nc',</span> <span class="pre">'.nc4',</span> <span class="pre">'.cdf',</span> <span class="pre">'.netcdf']</span></span><a class="headerlink" href="#meteogis.io.drivers.nc.NetCDFDriver.extensions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="meteogis.io.drivers.nc.NetCDFDriver.read">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meteogis/io/drivers/nc.html#NetCDFDriver.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.io.drivers.nc.NetCDFDriver.read" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>)</p></li>
+<li><p><strong>variable</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>optional</em>) – <p>Name of a single variable to select (e.g. “precipitation”).
+If omitted, the whole file is returned as a Dataset — handy
+for inspecting what’s available first:</p>
+<blockquote>
+<div><p>ds = NetCDFDriver().read(path)
+list(ds.variables)</p>
+</div></blockquote>
+</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to xarray.open_dataset() (e.g. engine=”netcdf4”,
+chunks=… for dask-backed lazy loading).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>xarray.DataArray if <cite>variable</cite> is given, else xarray.Dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="meteogis.io.drivers.nc.NetCDFDriver.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'w'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meteogis/io/drivers/nc.html#NetCDFDriver.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.io.drivers.nc.NetCDFDriver.write" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset</strong> (<em>xarray.DataArray</em><em> | </em><em>xarray.Dataset</em><em> | </em><a class="reference internal" href="meteogis.io.raster.html#meteogis.io.raster.RasterDataset" title="meteogis.io.raster.RasterDataset"><em>RasterDataset</em></a><em> | </em><em>np.ndarray</em>) – Preferred: a DataArray or Dataset (e.g. straight from read(),
+or the output of spi()/spei()) — written natively via
+xarray’s own NetCDF writer, preserving dims/coords/attrs.
+Also accepted for convenience: a RasterDataset or plain
+array (falls back to the flat-grid raster writer — loses
+variable naming and any extra dims, but works for simple
+single-band grids with no time/variable structure).</p></li>
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>)</p></li>
+<li><p><strong>variable_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>optional</em>) – Required only when <cite>dataset</cite> is a DataArray with no <cite>.name</cite>
+set — the name it’s saved under inside the .nc file.</p></li>
+<li><p><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>default &quot;w&quot;</em>) – Passed to Dataset.to_netcdf() (“w” to overwrite, “a” to
+append to an existing file’s variables).</p></li>
+<li><p><strong>**kwargs</strong> – Forwarded to Dataset.to_netcdf() (e.g. engine=”netcdf4”,
+encoding=…).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The path written to.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, David Duyile.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

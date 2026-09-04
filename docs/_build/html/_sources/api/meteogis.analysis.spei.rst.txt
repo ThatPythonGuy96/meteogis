@@ -20,7 +20,7 @@ SPEI analysis usage example
    from meteogis.read_file import read_file
    from meteogis.analysis.spei import spei
 
-   ds = read_file(Rainfall_Evaporation_1993-2023.csv)
+   ds = read_file(Rainfall_Evaporation_1993_2023.csv)
 
    times = [3, 6, 9, 12]
    for i in times:

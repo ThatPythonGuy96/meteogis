@@ -90,27 +90,40 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="module-meteogis.analysis.spi">
-<span id="spi"></span><h1>SPI<a class="headerlink" href="#module-meteogis.analysis.spi" title="Link to this heading"></a></h1>
-<dl class="py function">
+  <section id="spi">
+<h1>SPI<a class="headerlink" href="#spi" title="Link to this heading"></a></h1>
+<p><strong>SPI</strong> is a widely used drought index that quantifies the precipitation deficit for
+multiple timescales. It is based on the probability of precipitation for a given
+location and time period, allowing for the assessment of drought severity and duration.</p>
+<dl class="py function" id="module-meteogis.analysis.spi">
 <dt class="sig sig-object py" id="meteogis.analysis.spi.spi">
-<span class="sig-prename descclassname"><span class="pre">meteogis.analysis.spi.</span></span><span class="sig-name descname"><span class="pre">spi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresh</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meteogis/analysis/spi.html#spi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.analysis.spi.spi" title="Link to this definition"></a></dt>
-<dd><p>Calculate the Standardized Precipitation Index (SPI).</p>
-<dl class="simple">
-<dt>Parameters:</dt><dd><dl class="field-list simple">
-<dt class="field-odd">param ds<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pandas Series, precipitation data.</p>
+<span class="sig-prename descclassname"><span class="pre">meteogis.analysis.spi.</span></span><span class="sig-name descname"><span class="pre">spi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'time'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meteogis/analysis/spi.html#spi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.analysis.spi.spi" title="Link to this definition"></a></dt>
+<dd><p>Compute the Standardized Precipitation Index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>xarray.DataArray</em><em> | </em><em>xarray.Dataset</em><em> | </em><em>pandas.Series</em>) – <p>Precipitation data.
+- DataArray: any number of dimensions (e.g. time, lat, lon).
+- Dataset: not accepted directly — pass a variable,</p>
+<blockquote>
+<div><p>e.g. spi(ds[“rainfall”], thresh).</p>
+</div></blockquote>
+<ul>
+<li><p>Series: a single time series (e.g. read from CSV), indexed
+by date/time.</p></li>
+</ul>
+</p></li>
+<li><p><strong>thresh</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Rolling window length (number of time steps), e.g. 1, 3, 6, 9, 12 or 24.</p></li>
+<li><p><strong>dim</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>default &quot;time&quot;</em>) – Name of the time dimension in <cite>data</cite> (ignored for a pandas
+Series, which uses its own index).</p></li>
+</ul>
 </dd>
-<dt class="field-even">param thresh<span class="colon">:</span></dt>
-<dd class="field-even"><p>int, rolling window size in months.</p>
-</dd>
-</dl>
-</dd>
-<dt>Returns:</dt><dd><dl class="field-list simple">
-<dt class="field-odd">param spi<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pandas Series, SPI values.</p>
-</dd>
-</dl>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>Same type as the input</strong> (<em>pandas.Series if a Series was passed in,</em>)</p></li>
+<li><p><em>xarray.DataArray otherwise.</em></p></li>
+</ul>
+</p>
 </dd>
 </dl>
 </dd></dl>
@@ -123,15 +136,15 @@
 <span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.read_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_file</span>
 <span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.analysis.spi</span><span class="w"> </span><span class="kn">import</span> <span class="n">spi</span>
 <span class="linenos"> 6</span>
-<span class="linenos"> 7</span><span class="n">ds</span> <span class="o">=</span> <span class="n">read_file</span><span class="p">(</span><span class="n">Rainfall_1993</span><span class="o">-</span><span class="mf">2023.</span><span class="n">csv</span><span class="p">)</span>
+<span class="linenos"> 7</span><span class="n">ds</span> <span class="o">=</span> <span class="n">read_file</span><span class="p">(</span><span class="s2">"Rainfall_1993_2023.nc"</span><span class="p">,</span> <span class="n">variable</span><span class="o">=</span><span class="s2">"rainfall"</span><span class="p">)</span>
 <span class="linenos"> 8</span>
-<span class="linenos"> 9</span><span class="n">times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">]</span>
+<span class="linenos"> 9</span><span class="n">times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">]</span>
 <span class="linenos">10</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">times</span><span class="p">:</span>
-<span class="linenos">11</span>   <span class="n">x</span> <span class="o">=</span> <span class="n">spi</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s1">'precipitation'</span><span class="p">],</span> <span class="n">i</span><span class="p">)</span>
+<span class="linenos">11</span>   <span class="n">x</span> <span class="o">=</span> <span class="n">spi</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">'time'</span><span class="p">)</span>
 <span class="linenos">12</span>   <span class="n">ds</span><span class="p">[</span><span class="s1">'spi_'</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span> <span class="o">=</span> <span class="n">x</span>
 <span class="linenos">13</span>
 <span class="linenos">14</span><span class="c1"># Plot SPI values</span>
-<span class="linenos">15</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="linenos">15</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="linenos">16</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">hspace</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
 <span class="linenos">17</span>
 <span class="linenos">18</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="p">):</span>

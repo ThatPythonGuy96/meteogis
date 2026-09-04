@@ -41,7 +41,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../api/modules.html">API Reference</a></li>
 </ul>
@@ -72,6 +72,7 @@
              
   <h1>Source code for meteogis.io.drivers.csv</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">csv_module</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.io.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">register</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">meteogis.io.drivers.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Driver</span>
@@ -96,36 +97,45 @@
 <div class="viewcode-block" id="CSVDriver.write">
 <a class="viewcode-back" href="../../../../api/meteogis.io.drivers.csv.html#meteogis.io.drivers.csv.CSVDriver.write">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">lon_field</span><span class="o">=</span><span class="s2">"longitude"</span><span class="p">,</span> <span class="n">lat_field</span><span class="o">=</span><span class="s2">"latitude"</span><span class="p">,</span> <span class="n">geometry_mode</span><span class="o">=</span><span class="s2">"representative_point"</span><span class="p">):</span>
+        <span class="c1"># Gridded xarray data (e.g. straight from NetCDFDriver.read())</span>
+        <span class="c1"># -&gt; long-format CSV via xarray's own flattening, one row per cell.</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">(</span><span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">)):</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">path</span>
+ 
+        <span class="c1"># Vector (geometry, properties) tuples -&gt; point CSV</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">fieldnames</span> <span class="o">=</span> <span class="p">[</span><span class="n">lon_field</span><span class="p">,</span> <span class="n">lat_field</span><span class="p">]</span>
-
+ 
         <span class="k">for</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">properties</span> <span class="ow">in</span> <span class="n">dataset</span><span class="p">:</span>
-            
+ 
             <span class="k">if</span> <span class="n">geometry</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">!=</span> <span class="s2">"Point"</span><span class="p">:</span>
-                
                 <span class="k">if</span> <span class="n">geometry_mode</span> <span class="o">==</span> <span class="s2">"centroid"</span><span class="p">:</span>
                     <span class="n">geometry</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span>
-
                 <span class="k">elif</span> <span class="n">geometry_mode</span> <span class="o">==</span> <span class="s2">"representative_point"</span><span class="p">:</span>
                     <span class="n">geometry</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span>
-
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">"CSVDriver only supports Point geometries, got </span><span class="si">{</span><span class="n">geometry</span><span class="o">.</span><span class="n">geom_type</span><span class="si">}</span><span class="s2">"</span>
+                        <span class="sa">f</span><span class="s2">"Unknown geometry_mode: </span><span class="si">{</span><span class="n">geometry_mode</span><span class="si">!r}</span><span class="s2">. "</span>
+                        <span class="sa">f</span><span class="s2">"Expected 'centroid' or 'representative_point'."</span>
                     <span class="p">)</span>
-
+ 
             <span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="n">lon_field</span><span class="p">:</span> <span class="n">geometry</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">lat_field</span><span class="p">:</span> <span class="n">geometry</span><span class="o">.</span><span class="n">y</span><span class="p">}</span>
             <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">properties</span> <span class="ow">or</span> <span class="p">{})</span>
             <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
-
+ 
             <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fieldnames</span><span class="p">:</span>
                     <span class="n">fieldnames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-
+ 
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">writer</span> <span class="o">=</span> <span class="n">csv_module</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">fieldnames</span><span class="p">)</span>
             <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
-            <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+ 
+        <span class="k">return</span> <span class="n">path</span></div>
+
 
 
 <div class="viewcode-block" id="CSVDriver.read">

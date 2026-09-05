@@ -1,5 +1,5 @@
 """
-meteogis — geospatial and climate-analysis toolkit.
+Meteogis — geospatial and climate-analysis toolkit.
 """
 
 from .analysis import spi, spei, idw

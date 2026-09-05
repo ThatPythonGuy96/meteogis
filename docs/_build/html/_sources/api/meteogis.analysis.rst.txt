@@ -1,4 +1,4 @@
-meteogis.analysis package
+Analysis package
 =========================
 
 .. automodule:: meteogis.analysis

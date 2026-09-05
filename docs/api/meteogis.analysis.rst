@@ -1,5 +1,5 @@
 Analysis package
-=========================
+================
 
 .. automodule:: meteogis.analysis
    :members:

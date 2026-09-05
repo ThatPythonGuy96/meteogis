@@ -1,5 +1,5 @@
 Meteogis
-================
+========
 
 .. automodule:: meteogis
    :members:

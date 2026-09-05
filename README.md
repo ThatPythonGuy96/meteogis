@@ -23,6 +23,9 @@
 - numpy
 - rasterio
 - geopandas
+- xarray
+- scipy
+- pandas
 
 > Additional dependencies such as `pandas`, `scipy`, `netCDF4`, `shapely`, and `fiona` may be required for specific conversion and analysis modules.
 
@@ -44,8 +47,8 @@ from meteogis.read_file import read_file
 from meteogis.to_file import to_file
 
 # Example: compute SPI from a pandas Series or xarray-like object
-rainfall = read_file("Rainfall_1990-2024")
-spi_values = spi(ds, thresh=3)
+rainfall = read_file("Rainfall_1990-2024.nc")
+spi_values = spi(rainfall, thresh=3)
 
 # Example: compute SPEI from precipitation and PET series
 spei_values = spei(preci, pet, window=6)
@@ -69,6 +72,7 @@ to_file(stations, "stations.geojson", crs="EPSG:4326")
 # Example: convert a shapefile to GeoJSON
 geojson_from_shp = read_file('ne_10m_geography_regions_polys.shp')
 
+# Read a raster data
 dataset = read_file("rainfall.tif")
 print(dataset.array.shape, dataset.crs)
 ```
@@ -76,12 +80,9 @@ print(dataset.array.shape, dataset.crs)
 ## Project Structure
 
 - `src/meteogis/analysis/` — climate and hydrological index functions
-- `src/meteogis/convert/` — format conversion utilities
 - `src/meteogis/raster/` — raster processing helpers
 - `src/meteogis/vector/` — vector geometry operations
 - `src/meteogis/io/` — read/write helpers for geospatial data
-- `src/meteogis/utils/` — shared utility functions
-
 ## Contributing
 
 Contributions are welcome.

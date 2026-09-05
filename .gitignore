@@ -1,3 +1,4 @@
 meteo/
 push.sh
 build.sh
+.env

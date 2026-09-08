@@ -34,6 +34,6 @@ git commit -m "$commit_message"
 
 # Push
 echo "Pushing to origin/$branch..."
-git push -u origin "$branch"
+git push -u origin "$branch" --force
 
 echo "Done! 🚀"

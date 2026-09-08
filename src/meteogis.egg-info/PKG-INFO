@@ -1,11 +1,11 @@
 Metadata-Version: 2.4
 Name: meteogis
-Version: 1.0.0
+Version: 1.0.1
 Summary: A Python package for meteorological GIS data processing and analysis.
 Author-email: David Akinduyile <thatpythonguy96@gmail.com>
 License-Expression: MIT
-Project-URL: Repository, https://github.com/Thatpythonguy96/my_package
-Project-URL: Documentation, https://meteogis.readthedocs.io
+Project-URL: Repository, https://github.com/Thatpythonguy96/meteogis
+Project-URL: Documentation, https://meteogis.readthedocs.io/en/latest/
 Keywords: meteorology,GIS,data processing,analysis,Python
 Classifier: Development Status :: 3 - Alpha
 Classifier: Intended Audience :: Developers
@@ -29,9 +29,9 @@ Requires-Dist: xarray>=2026.7.0
 Requires-Dist: netCDF4>=1.7.4
 Dynamic: license-file
 
-# Meteo GIS
+# MeteoGIS
 
-**Meteo GIS** is a lightweight Python toolkit for geospatial processing and climate index analysis. It provides utilities for raster/vector conversion, geospatial file handling, and hydrometeorological indices like SPI and SPEI.
+**MeteoGIS** is a lightweight Python toolkit for geospatial processing and climate index analysis. It provides utilities for raster/vector conversion, geospatial file handling, and hydrometeorological indices like SPI and SPEI.
 
 ## Features
 

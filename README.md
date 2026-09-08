@@ -14,7 +14,13 @@
   - Polygonize raster data
   - Raster-to-point extraction
 - Vector utilities
-  - Buffer, clip, dissolve, merge, reproject, simplify, and union features
+  - Buffer
+  - Clip
+  - Dissolve
+  - Merge
+  - Reproject
+  - Simplify
+  - Union
 - I/O helpers for reading and writing geospatial formats
 
 ## Requirements

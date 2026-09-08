@@ -1,5 +1,5 @@
-meteogis.analysis.kriging module
-================================
+Kriging
+=======
 
 .. automodule:: meteogis.analysis.kriging
    :members:

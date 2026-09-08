@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>meteogis.analysis.kriging module &mdash; MeteoGIS 1.0.1 documentation</title>
+  <title>Kriging &mdash; MeteoGIS 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -19,8 +19,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="meteogis.analysis.spei module" href="meteogis.analysis.spei.html" />
-    <link rel="prev" title="meteogis.analysis.idw module" href="meteogis.analysis.idw.html" /> 
+    <link rel="next" title="SPEI" href="meteogis.analysis.spei.html" />
+    <link rel="prev" title="IDW" href="meteogis.analysis.idw.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,11 +48,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html">API Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="meteogis.html">meteogis package</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.spi"><code class="docutils literal notranslate"><span class="pre">spi()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.spei"><code class="docutils literal notranslate"><span class="pre">spei()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.idw"><code class="docutils literal notranslate"><span class="pre">idw()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.read_file"><code class="docutils literal notranslate"><span class="pre">read_file()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="meteogis.html#meteogis.to_file"><code class="docutils literal notranslate"><span class="pre">to_file()</span></code></a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="meteogis.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l4 current"><a class="reference internal" href="meteogis.analysis.html">meteogis.analysis package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="meteogis.io.html">meteogis.io package</a></li>
@@ -85,7 +80,7 @@
           <li class="breadcrumb-item"><a href="modules.html">meteogis</a></li>
           <li class="breadcrumb-item"><a href="meteogis.html">meteogis package</a></li>
           <li class="breadcrumb-item"><a href="meteogis.analysis.html">meteogis.analysis package</a></li>
-      <li class="breadcrumb-item active">meteogis.analysis.kriging module</li>
+      <li class="breadcrumb-item active">Kriging</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/api/meteogis.analysis.kriging.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -96,7 +91,7 @@
            <div itemprop="articleBody">
              
   <section id="module-meteogis.analysis.kriging">
-<span id="meteogis-analysis-kriging-module"></span><h1>meteogis.analysis.kriging module<a class="headerlink" href="#module-meteogis.analysis.kriging" title="Link to this heading"></a></h1>
+<span id="kriging"></span><h1>Kriging<a class="headerlink" href="#module-meteogis.analysis.kriging" title="Link to this heading"></a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="meteogis.analysis.kriging.kriging_interpolation">
 <span class="sig-prename descclassname"><span class="pre">meteogis.analysis.kriging.</span></span><span class="sig-name descname"><span class="pre">kriging_interpolation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variogram_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'linear'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meteogis/analysis/kriging.html#kriging_interpolation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meteogis.analysis.kriging.kriging_interpolation" title="Link to this definition"></a></dt>
@@ -118,8 +113,8 @@ variogram_model (str): Variogram model to use for kriging. Default is ‘linear�
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="meteogis.analysis.idw.html" class="btn btn-neutral float-left" title="meteogis.analysis.idw module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="meteogis.analysis.spei.html" class="btn btn-neutral float-right" title="meteogis.analysis.spei module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="meteogis.analysis.idw.html" class="btn btn-neutral float-left" title="IDW" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="meteogis.analysis.spei.html" class="btn btn-neutral float-right" title="SPEI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

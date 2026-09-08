@@ -1,5 +1,5 @@
-meteogis package
-================
+Meteogis
+========
 
 .. automodule:: meteogis
    :members:
@@ -24,6 +24,5 @@ Submodules
 .. toctree::
    :maxdepth: 4
 
-   meteogis.climate
    meteogis.read_file
    meteogis.to_file

@@ -1,5 +1,5 @@
 """
-meteogis — geospatial and climate-analysis toolkit.
+Meteogis — geospatial and climate-analysis toolkit.
 """
 
 from .analysis import spi, spei, idw
@@ -13,10 +13,10 @@ from .to_file import to_file
 
 __version__ = "0.1.0"
 
-__all__ = [
-    "spi",
-    "spei",
-    "idw",
-    "read_file",
-    "to_file",
-]
+# __all__ = [
+#     "spi",
+#     "spei",
+#     "idw",
+#     "read_file",
+#     "to_file",
+# ]

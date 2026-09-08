@@ -9,7 +9,7 @@ def read_file(file_path, **kwargs):
     Tries the driver registry first (covers every registered vector
     format, plus .tif/.tiff via GTiffDriver). Falls back to GDAL's
     generic raster reader for formats with no registered driver
-    (.nc, .hdf, .img, etc.) — GDAL auto-detects those on its own.
+    (.hdf, .img, etc.) — GDAL auto-detects those on its own.
 
     Parameters
     ----------
@@ -28,6 +28,7 @@ def read_file(file_path, **kwargs):
     """
     try:
         driver = get_driver(file_path)
-        return driver.read(file_path, **kwargs)
     except ValueError:
         return read_raster(file_path, **kwargs)
+
+    return driver.read(file_path, **kwargs)

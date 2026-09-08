@@ -44,7 +44,7 @@ def get_driver(path):
             f"No driver registered for extension '{ext}'. "
             f"Supported: {sorted(_DRIVERS.keys())}"
         )
-
+    print('Driver', driver_cls)
     return driver_cls()
 
 

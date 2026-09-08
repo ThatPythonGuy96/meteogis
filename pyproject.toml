@@ -40,8 +40,8 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Thatpythonguy96/my_package"
-Documentation = "https://meteogis.readthedocs.io"
+Repository = "https://github.com/Thatpythonguy96/meteogis"
+Documentation = "https://meteogis-docs.readthedocs.io/en/latest/"
 
 [tool.setuptools.packages.find]
 where = ["src"]

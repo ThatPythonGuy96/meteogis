@@ -1,6 +1,6 @@
-# Meteo GIS
+# MeteoGIS
 
-**Meteo GIS** is a lightweight Python toolkit for geospatial processing and climate index analysis. It provides utilities for raster/vector conversion, geospatial file handling, and hydrometeorological indices like SPI and SPEI.
+**MeteoGIS** is a lightweight Python toolkit for geospatial processing and climate index analysis. It provides utilities for raster/vector conversion, geospatial file handling, and hydrometeorological indices like SPI and SPEI.
 
 ## Features
 

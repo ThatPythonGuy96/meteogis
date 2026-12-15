@@ -1,5 +1,7 @@
 meteo/
-push.sh
-build.sh
+./push.sh
+./build.sh
 .env
 .pypirc
+.vscode/
+examples/data

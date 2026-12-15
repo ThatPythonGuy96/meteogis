@@ -2,6 +2,19 @@ import os
 import geopandas as gpd
 
 def buffer(input_file, buffer_distance=0.1):
+    """_summary
+
+    Args:
+        input_file (_type_): _description_
+        buffer_distance (float, optional): _description_. Defaults to 0.1.
+
+    Raises:
+        ValueError: _description_
+        ValueError: _description_
+
+    Returns:
+        _type_: _description_
+    """
 
     ext = os.path.splitext(input_file)[1].lower()
     
@@ -13,6 +26,9 @@ def buffer(input_file, buffer_distance=0.1):
 
         buffered = gdf.buffer(buffer_distance)
         buffered_gdf = gpd.GeoDataFrame(geometry=buffered, crs=gdf.crs)
+        
+        return buffered_gdf
     else:
         raise ValueError(f"Unsupported file type: {ext}")
-    return buffered_gdf
+    
+    

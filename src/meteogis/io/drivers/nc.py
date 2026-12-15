@@ -80,6 +80,7 @@ class NetCDFDriver(Driver):
         str
             The path written to.
         """
+        
         if isinstance(dataset, xr.DataArray):
             name = dataset.name or variable_name
             if name is None:

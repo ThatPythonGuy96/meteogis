@@ -3,7 +3,7 @@ import pandas as pd
 import xarray as xr
 from scipy import stats as st
 
-def spi(data, thresh, dim="time"):
+def spi(data, thresh, dimension="time"):
     """
     Compute the Standardized Precipitation Index.
 
@@ -18,7 +18,7 @@ def spi(data, thresh, dim="time"):
           by date/time.
     thresh : int
         Rolling window length (number of time steps), e.g. 1, 3, 6, 9, 12 or 24.
-    dim : str, default "time"
+    dimension : str, default "time"
         Name of the time dimension in `data` (ignored for a pandas
         Series, which uses its own index).
 
@@ -35,35 +35,35 @@ def spi(data, thresh, dim="time"):
 
     is_series = isinstance(data, pd.Series)
     if is_series:
-        da = xr.DataArray(data.values, dims=[dim], coords={dim: data.index})
+        da = xr.DataArray(data.values, dims=[dimension], coords={dimension: data.index})
     else:
         da = data
 
     # Rolling mean
-    da_ma = da.rolling({dim: thresh}, center=False).mean()
+    da_ma = da.rolling({dimension: thresh}, center=False).mean()
 
     # Avoid log(0) / log(negative) — same guard the CSV version already had
     epsilon = 1e-6
     da_ma_safe = da_ma.where(da_ma > 0, epsilon)
     da_ln = np.log(da_ma_safe)
 
-    da_mu = da_ma.mean(dim)
-    da_sum = da_ln.sum(dim)
+    da_mu = da_ma.mean(dimension)
+    da_sum = da_ln.sum(dimension)
 
     # n must skip the initial (thresh - 1) steps that have no full window yet —
     # dimension-agnostic, unlike positional slicing (works for 1D or N-D)
-    n = da_ln.isel({dim: slice(thresh - 1, None)}).count(dim)
+    n = da_ln.isel({dimension: slice(thresh - 1, None)}).count(dimension)
 
     A = np.log(da_mu) - (da_sum / n)
     alpha = (1 / (4 * A)) * (1 + (1 + (4 * A) / 3) ** 0.5)
     beta = da_mu / alpha
 
     gamma = xr.apply_ufunc(
-        lambda x, a, scale: st.gamma.cdf(x, a=a, scale=scale),
+        lambda data, a, scale: st.gamma.cdf(data, a=a, scale=scale),
         da_ma, alpha, beta,
     )
     norm_spi = xr.apply_ufunc(
-        lambda x: st.norm.ppf(x, loc=0, scale=1),
+        lambda data: st.norm.ppf(data, loc=0, scale=1),
         gamma,
     )
 

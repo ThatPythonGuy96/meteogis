@@ -17,7 +17,9 @@ def clip(input_file, mask_path):
         # .shp/.zip inputs write out as .geojson — a clipped shapefile
         # needs its own sidecar bundle, which is more complexity than
         # a single-file output format is worth here.
+        
+        return clipped
     else:
         raise ValueError(f"Unsupported file type: {ext}")
 
-    return clipped
+    
